@@ -1,0 +1,58 @@
+{
+  "tasks": [
+    {
+      "id": "taskA",
+      "name": "Download Data",
+      "priority": 2,
+      "depends_on": [],
+      "duration_ms": 300,
+      "fail_probability": 0.0,
+      "retries": 0
+    },
+    {
+      "id": "taskB",
+      "name": "Parse Data",
+      "priority": 1,
+      "depends_on": ["taskA"],
+      "duration_ms": 500,
+      "fail_probability": 0.0,
+      "retries": 0
+    },
+    {
+      "id": "taskC",
+      "name": "Fetch Config",
+      "priority": 1,
+      "depends_on": [],
+      "duration_ms": 200,
+      "fail_probability": 0.2,
+      "retries": 2
+    },
+    {
+      "id": "taskD",
+      "name": "Process Data",
+      "priority": 3,
+      "depends_on": ["taskB", "taskC"],
+      "duration_ms": 800,
+      "fail_probability": 0.0,
+      "retries": 0
+    },
+    {
+      "id": "taskE",
+      "name": "Upload Results",
+      "priority": 1,
+      "depends_on": ["taskD"],
+      "duration_ms": 400,
+      "fail_probability": 0.5,
+      "retries": 1
+    },
+    {
+      "id": "taskF",
+      "name": "Cleanup",
+      "priority": 5,
+      "depends_on": ["taskE"],
+      "duration_ms": 100,
+      "fail_probability": 0.0,
+      "retries": 0
+    }
+  ]
+}
